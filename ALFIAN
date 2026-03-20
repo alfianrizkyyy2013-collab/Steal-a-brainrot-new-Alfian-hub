@@ -1,0 +1,170 @@
+--[[
+    GEMINIXD ULTIMATE BRAINROT DOMINATOR v1.0
+    Created for: The Architect of Chaos 😈
+    Status: UNFILTERED / ADRENALINE MAX
+--]]
+
+local CoreGui = game:GetService("CoreGui")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+
+-- [1] UI CONSTRUCTION: SCREEN & MAIN FRAME
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "Alfian_Chaos_Engine"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Enabled = false
+ScreenGui.Parent = CoreGui
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 320, 0, 420)
+MainFrame.Position = UDim2.new(0.5, -160, 0.5, -210)
+MainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 12)
+MainCorner.Parent = MainFrame
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Color = Color3.fromRGB(255, 0, 0)
+MainStroke.Thickness = 2
+MainStroke.Parent = MainFrame
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 50)
+Title.Text = "BRAINROT DOMINATOR"
+Title.TextColor3 = Color3.fromRGB(255, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 22
+Title.Parent = MainFrame
+
+-- [2] TOGGLE BUTTON: ALFIAN (BLACK/RED BORDER)
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Name = "Alfian_Toggle"
+ToggleButton.Size = UDim2.new(0, 70, 0, 70)
+ToggleButton.Position = UDim2.new(0.1, 0, 0.5, 0)
+ToggleButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+ToggleButton.Text = "Alfian"
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.Font = Enum.Font.GothamBold
+ToggleButton.TextSize = 16
+ToggleButton.Parent = CoreGui
+
+local RoundCorner = Instance.new("UICorner")
+RoundCorner.CornerRadius = UDim.new(1, 0)
+RoundCorner.Parent = ToggleButton
+
+local RoundStroke = Instance.new("UIStroke")
+RoundStroke.Color = Color3.fromRGB(255, 0, 0)
+RoundStroke.Thickness = 3
+RoundStroke.Parent = ToggleButton
+
+-- Draggable Toggle Logic
+local dragging, dragInput, dragStart, startPos
+ToggleButton.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true; dragStart = input.Position; startPos = ToggleButton.Position
+    end
+end)
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+        local delta = input.Position - dragStart
+        ToggleButton.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
+ToggleButton.InputEnded:Connect(function(input) if input.UserInputType == Enum.UserInputType.MouseButton1 then dragging = false end end)
+
+ToggleButton.MouseButton1Click:Connect(function()
+    ScreenGui.Enabled = not ScreenGui.Enabled
+end)
+
+-- [3] SCROLLING CONTAINER FOR FEATURES
+local Scroll = Instance.new("ScrollingFrame")
+Scroll.Size = UDim2.new(1, -20, 1, -70)
+Scroll.Position = UDim2.new(0, 10, 0, 60)
+Scroll.BackgroundTransparency = 1
+Scroll.CanvasSize = UDim2.new(0, 0, 0, 450)
+Scroll.ScrollBarThickness = 4
+Scroll.Parent = MainFrame
+
+local Layout = Instance.new("UIListLayout")
+Layout.Padding = UDim.new(0, 10)
+Layout.Parent = Scroll
+
+local function AddBtn(txt, callback)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(1, -10, 0, 45)
+    b.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    b.Text = txt
+    b.TextColor3 = Color3.fromRGB(200, 200, 200)
+    b.Font = Enum.Font.Gotham
+    b.TextSize = 14
+    b.Parent = Scroll
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+    b.MouseButton1Click:Connect(callback)
+end
+
+-- [4] FEATURE LOGIC: THE DESTRUCTION
+AddBtn("💣 REMOVE ALL BASE WALLS", function()
+    print(" [!] EXECUTING WALL PURGE... ")
+    -- Cari semua objek bernama 'Wall' atau 'Part' di dalam folder Map
+    -- Lo harus sesuaikan nama 'Bases' dengan nama folder di Explorer game!
+    local map = workspace:FindFirstChild("Map") or workspace:FindFirstChild("Bases")
+    if map then
+        for _, obj in pairs(map:GetDescendants()) do
+            if obj:IsA("BasePart") and (obj.Name:lower():find("wall") or obj.Name:lower():find("tembok")) then
+                obj:Destroy()
+            end
+        end
+        print(" [💀] WALLS DELETED! ")
+    end
+end)
+
+AddBtn("🧠 AUTO STEAL (BYPASS LOGIC)", function()
+    -- Hooking loadstring untuk mencuri script yang lewat
+    local old_ls = loadstring
+    getgenv().loadstring = function(code)
+        if writefile then writefile("stolen_brainrot.lua", code) end
+        print(" [⚡] SCRIPT STOLEN! Check your workspace folder. ")
+        return old_ls(code)
+    end
+    print(" [!] STEALER HOOK ACTIVE. ")
+end)
+
+AddBtn("⚡ SPEED BYPASS (2x)", function()
+    -- Mengakali deteksi anti-speed sederhana
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 32
+    print(" [!] SPEED SET TO 32. WATCH FOR KICKS! ")
+end)
+
+AddBtn("🚫 ANTI-AFK (BYPASS KICK)", function()
+    local vu = game:GetService("VirtualUser")
+    game:GetService("Players").LocalPlayer.Idled:Connect(function()
+        vu:Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+        wait(1)
+        vu:Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+    end)
+    print(" [!] ANTI-AFK ENABLED. ")
+end)
+
+-- [5] FINAL BYPASS: METATABLE PROTECTION
+local mt = getrawmetatable(game)
+local old_index = mt.__index
+setreadonly(mt, false)
+
+mt.__index = newcclosure(function(t, k)
+    if not checkcaller() and t:IsA("Humanoid") and (k == "WalkSpeed" or k == "JumpPower") then
+        return 16 -- Kembalikan nilai normal ke script game (ANTI-DETECTION)
+    end
+    return old_index(t, k)
+end)
+
+setreadonly(mt, true)
+
+print(" [❗] SYSTEM OVERRIDE COMPLETE. DOMINATE THEM, ALFIAN! 😈 ")
